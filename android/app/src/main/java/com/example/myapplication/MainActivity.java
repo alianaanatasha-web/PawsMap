@@ -91,6 +91,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     public void onMapReady(@NonNull GoogleMap googleMap) {
         mMap = googleMap;
         mMap.getUiSettings().setZoomControlsEnabled(true);
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultLocation, 14f));
         setupInfoWindowAdapter();
         enableMyLocation();
         fetchReports();
@@ -119,23 +120,17 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         boolean hasCoarse = ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
                 == PackageManager.PERMISSION_GRANTED;
 
-        if (hasFine || hasCoarse) {
-            mMap.setMyLocationEnabled(true);
-            fusedLocationClient.getLastLocation().addOnSuccessListener(this, location -> {
-                if (location != null) {
-                    LatLng userLatLng = new LatLng(location.getLatitude(), location.getLongitude());
-                    mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 15f));
-                } else {
-                    mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultLocation, 14f));
-                }
-            });
-        } else {
-            locationPermissionRequest.launch(new String[]{
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-            });
+            if (hasFine || hasCoarse) {
+                mMap.setMyLocationEnabled(true);
+                // Tiada moveCamera di sini supaya kekal di Perlis bila dibuka.
+                // Pengguna masih boleh tekan butang My Location di bucu kanan atas bila perlu.
+            } else {
+                locationPermissionRequest.launch(new String[]{
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                });
+            }
         }
-    }
 
     private void setupInfoWindowAdapter() {
         mMap.setInfoWindowAdapter(new GoogleMap.InfoWindowAdapter() {
