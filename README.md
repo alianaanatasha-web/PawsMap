@@ -1,14 +1,10 @@
-
 # PawsMap - Server-Side Application
 
 ## 1. Project Description
 
-PawsMap is a community-based stray animal reporting system. 
-The server-side application allows users to submit animal reports 
-and stores the submitted information in a MySQL database.
+PawsMap is a community-based stray animal reporting system. The server-side application allows users to submit animal reports and stores the submitted information in a MySQL database.
 
-The application also provides a webpage to display all submitted 
-animal reports and a JSON API for the Android application.
+The application also provides a webpage to display all submitted animal reports and JSON APIs for communication with the Android application.
 
 ## 2. Technologies Used
 
@@ -23,24 +19,25 @@ animal reports and a JSON API for the Android application.
 ```text
 PawsMap/
 ├── api/
-│   ├── db_connect.php
-│   ├── test_connection.php
+│   ├── db_connect.example.php
 │   ├── get_reports.php
 │   └── submit_report.php
 ├── admin/
 │   └── reports.php
 ├── database/
+│   └── pawsmap_db.sql
 ├── index.php
+├── .gitignore
 └── README.md
 ```
 
 ## 4. Database Information
 
-Database Name: pawsmap_db
+**Database Name:** pawsmap_db
 
-Table Name: reports
+**Table Name:** reports
 
-The reports table stores:
+The reports table stores the following information:
 
 - Report ID
 - Username
@@ -51,6 +48,22 @@ The reports table stores:
 - Longitude
 - Category
 - Description
+
+### Database Setup
+
+1. Start Apache and MySQL using XAMPP Control Panel.
+2. Open phpMyAdmin.
+3. Import the `database/pawsmap_db.sql` file.
+4. Create the database and reports table.
+
+### Database Connection Setup
+
+1. Open the `api` folder.
+2. Copy `db_connect.example.php`.
+3. Rename the copied file to `db_connect.php`.
+4. Update the database credentials according to your local MySQL configuration.
+
+**Note:** The actual `db_connect.php` file is excluded from GitHub to protect database credentials.
 
 ## 5. Animal Report Categories
 
@@ -64,59 +77,107 @@ PawsMap supports three report categories:
 
 ### Submit Animal Report
 
-Method: POST
+**Method:** POST
 
-Endpoint:
-`/PawsMap/api/submit_report.php`
+**Endpoint:** `/PawsMap/api/submit_report.php`
 
-Parameters:
+**Content-Type:** `application/x-www-form-urlencoded`
+
+**Parameters:**
 
 - username
 - category
 - description
 - latitude
 - longitude
-- location_name
+- location_name (optional)
 
-Content-Type: application/x-www-form-urlencoded
+The API validates the submitted information before storing the report in the database. User-agent information is automatically captured by the server.
+
+**Successful Response:**
+
+```json
+{
+    "success": true,
+    "message": "Animal report submitted successfully.",
+    "report_id": 1
+}
+```
 
 ### Retrieve Animal Reports
 
-Method: GET
+**Method:** GET
 
-Endpoint:
-`/PawsMap/api/get_reports.php`
+**Endpoint:** `/PawsMap/api/get_reports.php`
 
-Response Format: JSON
+**Response Format:** JSON
 
-## 7. Admin Webpage
+The API retrieves all submitted reports from the database, ordered by the latest report first.
 
-URL:
-`http://localhost/PawsMap/admin/reports.php`
+**Response Structure:**
 
-The webpage displays all submitted animal reports, 
-including user information, device information, 
-location coordinates, category and description.
+```json
+{
+    "success": true,
+    "reports": []
+}
+```
 
-## 8. Testing
+## 7. API Access
 
-The server-side application has been tested using Postman 
-and phpMyAdmin.
+For local testing on the computer running XAMPP:
 
-Tested functionalities:
+- GET: `http://localhost/PawsMap/api/get_reports.php`
+- POST: `http://localhost/PawsMap/api/submit_report.php`
+
+For Android testing within the same Wi-Fi network, replace `localhost` with the computer's IPv4 address.
+
+Example:
+
+`http://YOUR_COMPUTER_IP/PawsMap/api/get_reports.php`
+
+**Note:** Apache and MySQL must be running while the Android application accesses the local server. The computer and Android device must be connected to the same network.
+
+## 8. Admin Webpage
+
+**Local URL:** `http://localhost/PawsMap/admin/reports.php`
+
+The webpage displays all submitted animal reports, including:
+
+- Username
+- Date and time
+- User-agent / device information
+- Location name
+- Latitude and longitude
+- Category
+- Description
+
+## 9. Testing
+
+The server-side application has been tested using Postman, a web browser and phpMyAdmin.
+
+**Tested functionalities:**
 
 - Database connection
-- Retrieve reports API
-- Submit reports API
-- Needs Help category
-- Feeding Spot category
-- Up for Adoption category
+- Retrieve reports API (GET)
+- Submit reports API (POST)
+- Successful report submission
+- Category validation
+- Latitude validation
+- HTTP method validation
+- Database data retrieval
 - Admin reports webpage
+- API access using the computer's IPv4 address
+- API access using an Android phone browser
 
-## 9. Development Environment
+## 10. Development Environment
 
-Operating System: Windows
+**Operating System:** Windows
 
-Local Server: XAMPP
+**Local Server:** XAMPP
 
-Database Management: phpMyAdmin
+**Database Management:** phpMyAdmin
+
+**Code Editor:** Visual Studio Code
+
+**Version Control:** Git and GitHub
