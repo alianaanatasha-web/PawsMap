@@ -45,9 +45,9 @@ import java.util.concurrent.Executors;
 
 public class activity_report extends AppCompatActivity {
 
-    // API URL
+    // API URL - XAMPP server on your laptop
     private static final String API_URL =
-            "http://10.0.2.2/PawsMap/api/submit_report.php";
+            "http://192.168.0.120/PawsMap/api/submit_report.php";
 
     // Photo Views
     private ImageView imgPhotoPreview;
@@ -517,6 +517,12 @@ public class activity_report extends AppCompatActivity {
                             response.append(line);
                         }
                     }
+                }
+
+                if (response.length() == 0) {
+                    throw new Exception(
+                            "Empty server response. HTTP " + responseCode
+                    );
                 }
 
                 JSONObject jsonResponse =
