@@ -238,6 +238,7 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
             android:fillViewport="false"
             android:scrollbars="none"
             android:overScrollMode="never"
@@ -250,10 +251,10 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
-                <!-- MILO MEOW -->
+                <!-- MILO -->
                 <FrameLayout
                     android:layout_width="290dp"
-                    android:layout_height="320dp"
+                    android:layout_height="280dp"
                     android:layout_marginEnd="14dp"
                     android:background="@drawable/bg_animal_card"
                     android:clipToOutline="true">
@@ -265,7 +266,6 @@
                         android:scaleType="centerCrop"
                         android:contentDescription="Milo Meow"/>
 
-                    <!-- DISTANCE -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="40dp"
@@ -280,7 +280,6 @@
                         android:textSize="13sp"
                         android:background="@drawable/bg_circle_white"/>
 
-                    <!-- MILO FAVOURITE -->
                     <TextView
                         android:id="@+id/btnFavMilo"
                         android:layout_width="46dp"
@@ -297,7 +296,6 @@
                         android:focusable="true"
                         android:contentDescription="Favourite Milo"/>
 
-                    <!-- MILO DETAILS -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -324,13 +322,12 @@
                             android:layout_marginTop="4dp"/>
 
                     </LinearLayout>
-
                 </FrameLayout>
 
                 <!-- LUNA -->
                 <FrameLayout
                     android:layout_width="290dp"
-                    android:layout_height="320dp"
+                    android:layout_height="280dp"
                     android:layout_marginEnd="14dp"
                     android:background="@drawable/bg_animal_card"
                     android:clipToOutline="true">
@@ -356,7 +353,6 @@
                         android:textSize="13sp"
                         android:background="@drawable/bg_circle_white"/>
 
-                    <!-- LUNA FAVOURITE -->
                     <TextView
                         android:id="@+id/btnFavLuna"
                         android:layout_width="46dp"
@@ -373,7 +369,6 @@
                         android:focusable="true"
                         android:contentDescription="Favourite Luna"/>
 
-                    <!-- LUNA DETAILS -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -400,13 +395,12 @@
                             android:layout_marginTop="4dp"/>
 
                     </LinearLayout>
-
                 </FrameLayout>
 
                 <!-- BUDDY -->
                 <FrameLayout
                     android:layout_width="290dp"
-                    android:layout_height="320dp"
+                    android:layout_height="280dp"
                     android:layout_marginEnd="14dp"
                     android:background="@drawable/bg_animal_card"
                     android:clipToOutline="true">
@@ -432,7 +426,6 @@
                         android:textSize="13sp"
                         android:background="@drawable/bg_circle_white"/>
 
-                    <!-- BUDDY FAVOURITE -->
                     <TextView
                         android:id="@+id/btnFavBuddy"
                         android:layout_width="46dp"
@@ -449,7 +442,6 @@
                         android:focusable="true"
                         android:contentDescription="Favourite Buddy"/>
 
-                    <!-- BUDDY DETAILS -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -476,13 +468,12 @@
                             android:layout_marginTop="4dp"/>
 
                     </LinearLayout>
-
                 </FrameLayout>
 
                 <!-- COCO -->
                 <FrameLayout
                     android:layout_width="290dp"
-                    android:layout_height="320dp"
+                    android:layout_height="280dp"
                     android:layout_marginEnd="14dp"
                     android:background="@drawable/bg_animal_card"
                     android:clipToOutline="true">
@@ -548,13 +539,14 @@
                             android:textColor="#294B32"
                             android:textSize="15sp"
                             android:layout_marginTop="4dp"/>
+
                     </LinearLayout>
                 </FrameLayout>
 
                 <!-- BRUNO -->
                 <FrameLayout
                     android:layout_width="290dp"
-                    android:layout_height="320dp"
+                    android:layout_height="280dp"
                     android:layout_marginEnd="14dp"
                     android:background="@drawable/bg_animal_card"
                     android:clipToOutline="true">
@@ -620,13 +612,14 @@
                             android:textColor="#294B32"
                             android:textSize="15sp"
                             android:layout_marginTop="4dp"/>
+
                     </LinearLayout>
                 </FrameLayout>
 
                 <!-- MOCHI -->
                 <FrameLayout
                     android:layout_width="290dp"
-                    android:layout_height="320dp"
+                    android:layout_height="280dp"
                     android:layout_marginEnd="14dp"
                     android:background="@drawable/bg_animal_card"
                     android:clipToOutline="true">
@@ -692,13 +685,75 @@
                             android:textColor="#294B32"
                             android:textSize="15sp"
                             android:layout_marginTop="4dp"/>
+
                     </LinearLayout>
                 </FrameLayout>
 
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- REPORT BANNER -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="105dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="10dp"
+            android:padding="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_report_banner">
+
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_paw"
+                android:tint="#205C2D"
+                android:contentDescription="Paw icon"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Found a stray animal?"
+                    android:textColor="#183C25"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/fredoka"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Help an animal in need by submitting a report."
+                    android:textColor="#354B3B"
+                    android:textSize="11sp"
+                    android:layout_marginTop="4dp"/>
 
             </LinearLayout>
 
-        </HorizontalScrollView>
+            <TextView
+                android:id="@+id/btnReportNow"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:paddingStart="13dp"
+                android:paddingEnd="13dp"
+                android:gravity="center"
+                android:text="Report Now  ›"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/fredoka"
+                android:background="@drawable/bg_report_button"
+                android:clickable="true"
+                android:focusable="true"/>
+
+        </LinearLayout>
 
     </LinearLayout>
 

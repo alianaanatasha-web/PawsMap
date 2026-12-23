@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F1FAF7"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- BACK BUTTON -->
+        <ImageButton
+            android:id="@+id/btnBackReport"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/bg_circle_white"
+            android:backgroundTint="#DDF1E3"
+            android:padding="11dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Back" />
+
+        <!-- HEADER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Report Stray Animal"
+            android:textColor="#15552F"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:gravity="center"
+            android:layout_marginTop="5dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Help us care for animals in need!"
+            android:textColor="#183C25"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:gravity="center"
+            android:layout_marginBottom="23dp" />
+
+        <!-- USERNAME -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Username"
+            android:textColor="#15552F"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etUsername"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="♙   Enter your username"
+            android:padding="15dp"
+            android:textSize="15sp"
+            android:textColor="#183C25"
+            android:textColorHint="#829087"
+            android:fontFamily="@font/fredoka"
+            android:background="@drawable/bg_about_card"
+            android:inputType="textPersonName"
+            android:elevation="2dp" />
+
+        <!-- REPORT CATEGORY -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Report Category"
+            android:textColor="#15552F"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <RadioGroup
+            android:id="@+id/rgCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_about_card"
+            android:padding="12dp"
+            android:elevation="2dp">
+
+            <RadioButton
+                android:id="@+id/rbNeedsHelp"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Needs Help"
+                android:textColor="#183C25"
+                android:textSize="16sp"
+                android:fontFamily="@font/fredoka"
+                android:buttonTint="#205C2D"
+                android:drawableStart="@drawable/ic_needs_help"
+                android:drawablePadding="16dp"
+                android:paddingStart="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbFeedingSpot"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Feeding Spot"
+                android:textColor="#183C25"
+                android:textSize="16sp"
+                android:fontFamily="@font/fredoka"
+                android:buttonTint="#205C2D"
+                android:drawableStart="@drawable/ic_feeding"
+                android:drawablePadding="16dp"
+                android:paddingStart="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbUpForAdoption"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Up for Adoption"
+                android:textColor="#183C25"
+                android:textSize="16sp"
+                android:fontFamily="@font/fredoka"
+                android:buttonTint="#205C2D"
+                android:drawableStart="@drawable/ic_adoption"
+                android:drawablePadding="16dp"
+                android:paddingStart="8dp" />
+
+        </RadioGroup>
+
+        <!-- DESCRIPTION -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Description"
+            android:textColor="#15552F"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etDescription"
+            android:layout_width="match_parent"
+            android:layout_height="115dp"
+            android:hint="✎   Describe the animal or situation..."
+            android:gravity="top"
+            android:padding="15dp"
+            android:textSize="15sp"
+            android:textColor="#183C25"
+            android:textColorHint="#829087"
+            android:fontFamily="@font/fredoka"
+            android:background="@drawable/bg_about_card"
+            android:inputType="textMultiLine"
+            android:elevation="2dp" />
+
+        <!-- PHOTO SECTION -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Photo (Optional)"
+            android:textColor="#15552F"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp" />
+
+        <!-- PHOTO BUTTONS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <!-- TAKE PHOTO -->
+            <LinearLayout
+                android:id="@+id/btnTakePhoto"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:background="@drawable/bg_chip_selected"
+                android:backgroundTint="#DDF1E3"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="23dp"
+                    android:layout_height="23dp"
+                    android:src="@drawable/ic_camera"
+                    android:tint="#205C2D"
+                    android:contentDescription="Camera" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Take Photo"
+                    android:textColor="#205C2D"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/fredoka"
+                    android:layout_marginStart="7dp" />
+
+            </LinearLayout>
+
+            <!-- SELECT PHOTO -->
+            <LinearLayout
+                android:id="@+id/btnSelectPhoto"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginStart="7dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:background="@drawable/bg_chip_selected"
+                android:backgroundTint="#DDF1E3"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="23dp"
+                    android:layout_height="23dp"
+                    android:src="@drawable/ic_gallery"
+                    android:tint="#205C2D"
+                    android:contentDescription="Gallery" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Select Photo"
+                    android:textColor="#205C2D"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/fredoka"
+                    android:layout_marginStart="7dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- PHOTO PREVIEW -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="125dp"
+            android:layout_marginTop="13dp"
+            android:background="@drawable/bg_photo_preview"
+            android:padding="10dp">
+
+            <ImageView
+                android:id="@+id/imgPhotoPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                android:contentDescription="Selected animal photo" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_gallery"
+                    android:tint="#4D8A65"
+                    android:contentDescription="Photo placeholder" />
+
+                <TextView
+                    android:id="@+id/txtPhotoPlaceholder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="No photo selected"
+                    android:textColor="#668575"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/fredoka"
+                    android:layout_marginTop="5dp" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <!-- LOCATION -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Location"
+            android:textColor="#15552F"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_about_card"
+            android:padding="15dp"
+            android:elevation="2dp">
+
+            <TextView
+                android:id="@+id/txtLatitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📍  Latitude: Not available"
+                android:textColor="#205C2D"
+                android:textSize="15sp"
+                android:fontFamily="@font/fredoka" />
+
+            <TextView
+                android:id="@+id/txtLongitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📍  Longitude: Not available"
+                android:textColor="#205C2D"
+                android:textSize="15sp"
+                android:fontFamily="@font/fredoka"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnGetLocation"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="◎   Get Current Location"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/fredoka"
+                android:backgroundTint="#176B3A"
+                android:layout_marginTop="15dp" />
+
+        </LinearLayout>
+
+        <!-- DEVICE INFORMATION -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Device Information"
+            android:textColor="#15552F"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/txtDeviceInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="▣   Device information will be detected automatically."
+            android:textColor="#205C2D"
+            android:textSize="14sp"
+            android:fontFamily="@font/fredoka"
+            android:background="@drawable/bg_about_card"
+            android:padding="15dp"
+            android:elevation="2dp" />
+
+        <!-- SUBMIT REPORT -->
+        <Button
+            android:id="@+id/btnSubmitReport"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="➤   Submit Report"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/fredoka"
+            android:backgroundTint="#176B3A"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="15dp" />
+
+        <!-- BOTTOM DECORATION -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🐾                         🐾"
+            android:textColor="#72A96B"
+            android:textSize="25sp"
+            android:gravity="center"
+            android:layout_marginBottom="15dp" />
+
+    </LinearLayout>
+
+</ScrollView>

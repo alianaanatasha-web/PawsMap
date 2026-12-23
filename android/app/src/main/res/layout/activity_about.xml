@@ -12,6 +12,21 @@
         android:orientation="vertical"
         android:padding="18dp">
 
+        <!-- BACK BUTTON -->
+        <ImageButton
+            android:id="@+id/btnBackExplore"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/bg_circle_white"
+            android:backgroundTint="#DDF1E3"
+            android:padding="11dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Back"
+            android:clickable="true"
+            android:focusable="true"/>
+
+
         <!-- PAGE TITLE -->
         <TextView
             android:layout_width="match_parent"
@@ -35,30 +50,47 @@
             android:scaleType="fitCenter"
             android:contentDescription="Cat and dog illustration"/>
 
-        <!-- ABOUT DESCRIPTION CARD -->
+
+        <!-- ABOUT US TITLE AND DESCRIPTION -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/bg_about_card"
-            android:padding="20dp"
-            android:layout_marginTop="-5dp"
+            android:padding="18dp"
+            android:layout_marginTop="8dp"
             android:layout_marginBottom="24dp"
             android:elevation="3dp">
 
+            <!-- ABOUT US TITLE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="About Us"
+                android:textColor="#183C25"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/fredoka"
+                android:gravity="center"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- ABOUT US DESCRIPTION -->
             <TextView
                 android:id="@+id/txtAboutDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="PawsMap is a pet discovery application designed to help users find and explore adorable cats and dogs available for adoption. Our goal is to make discovering animals and reporting stray animals easier through a simple and user-friendly platform."
-                android:textColor="#555F59"
+                android:text="PawsMap is a pet discovery platform that helps users explore adoptable cats and dogs. It also makes reporting stray animals easier through a simple and user-friendly application."
+                android:textColor="#354B3B"
                 android:textSize="14sp"
+                android:textStyle="bold"
                 android:fontFamily="@font/fredoka"
-                android:lineSpacingExtra="4dp"
+                android:lineSpacingExtra="5dp"
                 android:gravity="center"
                 android:padding="4dp"/>
 
+
         </LinearLayout>
+
 
         <!-- TEAM TITLE -->
         <TextView

@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.content.Intent;
 import android.net.Uri;
 import android.widget.LinearLayout;
+import android.widget.ImageButton;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -13,6 +14,10 @@ public class AboutActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about);
+
+        ImageButton btnBackExplore = findViewById(R.id.btnBackExplore);
+
+        btnBackExplore.setOnClickListener(v -> finish());
 
         LinearLayout btnGithub = findViewById(R.id.btnGithub);
 

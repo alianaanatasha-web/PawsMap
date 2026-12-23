@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+
+    <!-- Food inside bowl -->
+    <path
+        android:fillColor="#E9A23B"
+        android:pathData="M10,8C9,6 11,5 12,7C13,9 11,10 10,8Z"/>
+
+    <path
+        android:fillColor="#72A96B"
+        android:pathData="M16,5C15,3 17,2 18,4C19,6 17,7 16,5Z"/>
+
+    <path
+        android:fillColor="#E88D83"
+        android:pathData="M21,8C20,6 22,5 23,7C24,9 22,10 21,8Z"/>
+
+    <!-- Pet food bowl -->
+    <path
+        android:fillColor="#E9A23B"
+        android:pathData="M5,12H27L24,24C23.5,26 22,27 20,27H12C10,27 8.5,26 8,24Z"/>
+
+    <!-- Bowl rim -->
+    <path
+        android:fillColor="#205C2D"
+        android:pathData="M4,11C4,10.4 4.4,10 5,10H27C27.6,10 28,10.4 28,11V13H4Z"/>
+
+    <!-- Bowl decoration -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,17C11,16 9.5,16.5 9.5,18C9.5,19.5 12,21 12,21C12,21 14.5,19.5 14.5,18C14.5,16.5 13,16 12,17Z"/>
+
+</vector>

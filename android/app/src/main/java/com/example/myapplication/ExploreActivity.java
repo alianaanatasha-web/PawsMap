@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.widget.TextView;
 import android.widget.ImageView;
 import android.graphics.Color;
+import android.content.Intent;
+import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -25,6 +27,27 @@ public class ExploreActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_explore);
 
+        // Open Report Form
+        TextView btnReportNow = findViewById(R.id.btnReportNow);
+
+        btnReportNow.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    ExploreActivity.this,
+                    activity_report.class
+            );
+            startActivity(intent);
+        });
+
+// Open About Page from profile icon
+        ImageView btnAboutProfile = findViewById(R.id.btnAboutProfile);
+
+        btnAboutProfile.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    ExploreActivity.this,
+                    AboutActivity.class
+            );
+            startActivity(intent);
+        });
         btnFavMilo = findViewById(R.id.btnFavMilo);
         btnFavLuna = findViewById(R.id.btnFavLuna);
         btnFavBuddy = findViewById(R.id.btnFavBuddy);
@@ -39,16 +62,6 @@ public class ExploreActivity extends AppCompatActivity {
         setupFavourite(btnFavBruno, 4);
         setupFavourite(btnFavMochi, 5);
 
-        // OPEN ABOUT PAGE
-        ImageView btnAboutProfile = findViewById(R.id.btnAboutProfile);
-
-        btnAboutProfile.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    ExploreActivity.this,
-                    AboutActivity.class
-            );
-            startActivity(intent);
-        });
     }
 
     private void setupFavourite(TextView button, int petIndex) {
